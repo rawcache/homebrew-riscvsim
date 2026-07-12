@@ -51,6 +51,17 @@ class Riscvsim < Formula
     end
   end
 
+  def caveats
+    <<~EOS
+      run your first program:
+        printf 'addi x1, x0, 5\naddi x2, x1, 3\n' > add.s
+        riscvsim run add.s
+
+      or step through it in the browser, cycle by cycle:
+        riscvsim serve add.s
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/riscvsim --version")
 
