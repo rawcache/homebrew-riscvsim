@@ -52,7 +52,7 @@ class Riscvsim < Formula
   end
 
   def caveats
-    <<~EOS
+    <<~'EOS'
       run your first program:
         printf 'addi x1, x0, 5\naddi x2, x1, 3\n' > add.s
         riscvsim run add.s
@@ -73,6 +73,6 @@ class Riscvsim < Formula
     ASM
     output = shell_output("#{bin}/riscvsim run #{testpath}/add.s")
     assert_match "program complete", output
-    assert_match "x3: 0 -> 13", output
+    assert_match(/x3:\s+0 -> 13/, output)
   end
 end
